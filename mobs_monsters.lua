@@ -1351,10 +1351,10 @@ function Monster:register_spawn(def)
 
   core.log("warning", "[jc_special] custom_spawn_monster = " .. tostring(mobs.custom_spawn_monster) .. " for " .. def.name)
 
-  if mobs.custom_spawn_monster then
-    core.log("warning", "[jc_special] Automatic spawning disabled for " .. def.name)
-    return
-  end
+  -- if mobs.custom_spawn_monster then
+    -- core.log("warning", "[jc_special] Automatic spawning disabled for " .. def.name)
+    -- return
+  -- end
 
   mobs:spawn({
     name = def.name,

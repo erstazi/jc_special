@@ -1342,29 +1342,33 @@ end
 -- REGISTER SPAWN
 ----------------------------------------------------------------
 function Monster:register_spawn(def)
+  core.log("warning", "[jc_special] Registering spawn for " .. def.name)
+
   if not def.spawn then
+    core.log("warning", "[jc_special] No spawn definition for " .. def.name)
     return
   end
 
+  core.log("warning", "[jc_special] custom_spawn_monster = " .. tostring(mobs.custom_spawn_monster) .. " for " .. def.name)
+
   if mobs.custom_spawn_monster then
+    core.log("warning", "[jc_special] Automatic spawning disabled for " .. def.name)
     return
   end
 
   mobs:spawn({
     name = def.name,
-
     nodes = def.spawn.nodes,
-
     min_light = def.spawn.min_light,
     max_light = def.spawn.max_light,
-
     chance = def.spawn.chance,
-
     active_object_count = def.spawn.active_object_count,
     min_height = def.spawn.min_height,
     max_height = def.spawn.max_height,
     day_toggle = def.spawn.day_toggle,
   })
+
+  core.log("warning", "[jc_special] Spawn registered for " .. def.name)
 end
 
 ----------------------------------------------------------------

@@ -150,42 +150,82 @@ monsterDefinitions.priest = {
   ----------------------------------------------------------------
   -- PUNCH DOES NOTHING TO PRIEST EXCEPT THOSE WITH SERVER PRIV
   ----------------------------------------------------------------
+  -- do_punch = function(self, hitter, def)
+    -- if not hitter or not hitter:is_player() then
+      -- return false
+    -- end
+
+    -- local player_name = hitter:get_player_name()
+
+    -- if core.check_player_privs(player_name, {server = true}) then
+      -- return nil
+    -- end
+
+    -- core.sound_play("player_damage", {
+      -- object = self.object,
+      -- max_hear_distance = 18,
+      -- gain = 1.0,
+    -- })
+
+    -- Monster:disorient_player(hitter)
+
+    -- return false
+  -- end,
+
+  ----------------------------------------------------------------
+  -- ONLY PLAYERS WITH SERVER PRIVILEGE CAN DAMAGE PRIEST
+  ----------------------------------------------------------------
   do_punch = function(self, hitter, def)
-    if not hitter or not hitter:is_player() then
-      return false
+    if hitter and hitter:is_player() then
+      local player_name = hitter:get_player_name()
+
+      if core.check_player_privs(player_name, {server = true}) then
+        return nil
+      end
+
+      core.sound_play("player_damage", {
+        object = self.object,
+        max_hear_distance = 18,
+        gain = 1.0,
+      })
+
+      Monster:disorient_player(hitter)
     end
-
-    local player_name = hitter:get_player_name()
-
-    if core.check_player_privs(player_name, {server = true}) then
-      return nil
-    end
-
-    core.sound_play("player_damage", {
-      object = self.object,
-      max_hear_distance = 18,
-      gain = 1.0,
-    })
-
-    Monster:disorient_player(hitter)
 
     return false
   end,
+
+
 
   ----------------------------------------------------------------
   -- STAY COMPLETELY STILL
   ----------------------------------------------------------------
   do_custom = function(self, dtime, def)
-    -- Only despawn if not tamed
+
+    --------------------------------------------------------------
+    -- INSTANT HEALTH REGENERATION
+    --------------------------------------------------------------
+    local hp = self.object:get_hp()
+
+    if hp and hp > 0 and hp < 50 then
+      self.object:set_hp(50)
+    end
+
+    --------------------------------------------------------------
+    -- DESPAWN WHEN NO PLAYERS ARE NEARBY
+    --------------------------------------------------------------
     if not self.tamed then
       self.lifetimer = (self.lifetimer or 300) - dtime
 
       if self.lifetimer <= 0 then
         local pos = self.object:get_pos()
+
         if pos then
           local players_nearby = false
+
           for _, player in ipairs(core.get_connected_players()) do
             local ppos = player:get_pos()
+
             if ppos and vector.distance(pos, ppos) < 20 then
               players_nearby = true
               break
@@ -193,9 +233,6 @@ monsterDefinitions.priest = {
           end
 
           if not players_nearby then
-            local name = self.jc_monster_name or self.name or "unknown"
-
-            -- smoke effect + remove
             core.add_particlespawner({
               amount = 15,
               time = 0.1,
@@ -211,6 +248,7 @@ monsterDefinitions.priest = {
               maxsize = 4,
               texture = "mobs_tnt_smoke.png",
             })
+
             self.object:remove()
             return true
           else
@@ -220,6 +258,9 @@ monsterDefinitions.priest = {
       end
     end
 
+    --------------------------------------------------------------
+    -- FIND CLOSEST PLAYER
+    --------------------------------------------------------------
     local pos = self.object:get_pos()
 
     if not pos then
@@ -242,6 +283,9 @@ monsterDefinitions.priest = {
       end
     end
 
+    --------------------------------------------------------------
+    -- FACE CLOSEST PLAYER
+    --------------------------------------------------------------
     if closest_player then
       local player_pos = closest_player:get_pos()
 
@@ -255,6 +299,9 @@ monsterDefinitions.priest = {
       end
     end
 
+    --------------------------------------------------------------
+    -- PREVENT MOVEMENT
+    --------------------------------------------------------------
     local velocity = self.object:get_velocity()
 
     if velocity then
@@ -273,14 +320,20 @@ monsterDefinitions.priest = {
     local detection = def.detection
 
     if detection and detection.enabled then
-      self.jc_monster_seeing_cooldown = math.max(0, (self.jc_monster_seeing_cooldown or 0) - dtime)
+      self.jc_monster_seeing_cooldown =
+        math.max(0, (self.jc_monster_seeing_cooldown or 0) - dtime)
 
-      self.jc_monster_detect_timer = (self.jc_monster_detect_timer or 0) - dtime
+      self.jc_monster_detect_timer =
+        (self.jc_monster_detect_timer or 0) - dtime
 
       if self.jc_monster_detect_timer <= 0 then
         self.jc_monster_detect_timer = 0.4
 
-        local player = Monster:find_visible_player(self, detection.radius, detection.see_through_nodes)
+        local player = Monster:find_visible_player(
+          self,
+          detection.radius,
+          detection.see_through_nodes
+        )
 
         if player and self.jc_monster_seeing_cooldown <= 0 then
           if def.sounds and def.sounds.seeing_player then
@@ -290,17 +343,10 @@ monsterDefinitions.priest = {
               def.sounds.seeing_gain or 0.2,
               def.sounds.seeing_max_hear_distance or 20
             )
-            -- core.log("action", os.date("%Y-%m-%d %H:%M:%S")
-              -- .. " [JC_SPECIAL] "
-              -- .. (self.jc_monster_name or self.name or "unknown")
-              -- .. " sees "
-              -- .. player:get_player_name()
-              -- .. " - playing seeing sound"
-              -- .. " - cooldown: "
-              -- .. tostring(detection.seeing_sound_cooldown or 25))
           end
 
-          self.jc_monster_seeing_cooldown = detection.seeing_sound_cooldown or 25
+          self.jc_monster_seeing_cooldown =
+            detection.seeing_sound_cooldown or 25
         end
       end
     end
@@ -309,10 +355,14 @@ monsterDefinitions.priest = {
     -- NO PLAYERS AROUND / IDLE SOUND
     --------------------------------------------------------------
     if not closest_player then
-      self.jc_monster_idle_timer = (self.jc_monster_idle_timer or math.random(25, 125)) - dtime
+      self.jc_monster_idle_timer =
+        (self.jc_monster_idle_timer or math.random(25, 125)) - dtime
 
       if self.jc_monster_idle_timer <= 0 then
-        self.jc_monster_idle_timer = math.random(detection and detection.idle_sound_min or 25, detection and detection.idle_sound_max or 125 )
+        self.jc_monster_idle_timer = math.random(
+          detection and detection.idle_sound_min or 25,
+          detection and detection.idle_sound_max or 125
+        )
 
         if def.sounds and def.sounds.no_players_around then
           Monster:play_random_sound(
@@ -329,6 +379,7 @@ monsterDefinitions.priest = {
 
     return false
   end,
+
 
 
   drops = {},

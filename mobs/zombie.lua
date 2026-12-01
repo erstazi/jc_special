@@ -32,7 +32,7 @@ local zombie_spawn = {
     "steles:sandstone_stele",
     "steles:stone_stele",
   },
-  max_light = 10,
+  max_light = 7,
   min_light = 0,
   chance = 70,
   active_object_count = 3,

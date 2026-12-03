@@ -1518,6 +1518,7 @@ dofile(modpath .. "/mobs/elmo_large.lua")
 dofile(modpath .. "/mobs/elmo.lua")
 dofile(modpath .. "/mobs/handsome_squidward.lua")
 dofile(modpath .. "/mobs/zombie.lua")
+dofile(modpath .. "/mobs/ghost.lua")
 
 ----------------------------------------------------------------
 -- REGISTER ALL MONSTERS

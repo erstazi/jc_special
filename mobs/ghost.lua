@@ -21,7 +21,11 @@ local function is_daytime()
 end
 
 local ghost_drops = {
-  {name = "default:gold_lump", chance = 100, min = 1, max = 5},
+  {name = "default:stick", chance = 1, min = 1, max = 5},
+  {name = "default:coal_lump", chance = 1, min = 1, max = 15},
+  {name = "default:coalblock", chance = 20, min = 1, max = 5},
+  {name = "default:obsidian", chance = 25, min = 1, max = 5},
+  {name = "default:gold_lump", chance = 50, min = 1, max = 5},
 }
 
 local ghost_spawn = {
@@ -91,6 +95,8 @@ monsterDefinitions.ghost = {
   textures = {
     {"jc_ghost.png"},
     {"jc_ghost2.png"},
+    {"jc_ghost.png^[opacity:140"},
+    {"jc_ghost2.png^[opacity:140"},
   },
   texture = "jc_ghost.png",
   egg_texture = "jc_ghost_egg.png",
@@ -118,6 +124,7 @@ monsterDefinitions.ghost = {
   mob_properties = {
     fly = true,
     glow = 5,
+    use_texture_alpha = true,
     walk_chance = 25,
     group_attack = true,
     water_damage = 0,
@@ -153,6 +160,7 @@ monsterDefinitions.ghost = {
     })
   end,
 
+  --[[
   do_custom = function(self, dtime, def)
     -- 5 second counter
     self.jc_ghost_daytime_timer = (self.jc_ghost_daytime_timer or 0) + dtime
@@ -167,6 +175,71 @@ monsterDefinitions.ghost = {
     if daytime_check and is_daytime() then
       self.object:remove()
       return false
+    end
+  end,
+  ]]
+
+  do_custom = function(self, dtime, def)
+    -- every 5 seconds: daytime check + make sure noclip is on
+    -- (it is lost when a ghost unloads and reloads)
+    self.jc_ghost_daytime_timer = (self.jc_ghost_daytime_timer or 0) + dtime
+
+    if self.jc_ghost_daytime_timer >= 5 then
+      self.jc_ghost_daytime_timer = 0
+
+      if daytime_check and is_daytime() then
+        self.object:remove()
+        return false
+      end
+
+      if self.object:get_properties().physical then
+        self.object:set_properties({
+          physical = false,
+          collide_with_objects = false,
+        })
+      end
+    end
+
+    -- sense players through walls (twice a second)
+    self.jc_ghost_sense_timer = (self.jc_ghost_sense_timer or 0) - dtime
+
+    if not self.attack and self.jc_ghost_sense_timer <= 0 then
+      self.jc_ghost_sense_timer = 0.5
+
+      local player = Monster:find_visible_player(self, def.view_range or 15, true)
+
+      if player and player:get_hp() > 0 then
+        self.attack = player
+        self.state = "attack"
+        self.timer = 0
+      end
+    end
+
+    -- fly straight at the target, through walls, until it is in reach
+    local target = self.attack
+
+    if target and target.get_pos then
+      local pos = self.object:get_pos()
+      local tpos = target:get_pos()
+
+      if pos and tpos then
+        local dx, dy, dz = tpos.x - pos.x, tpos.y - pos.y, tpos.z - pos.z
+        local dist = math.sqrt(dx * dx + dy * dy + dz * dz)
+
+        if dist > (def.reach or 4) then
+          local speed = def.run_velocity or 4
+
+          self.object:set_velocity({
+            x = dx / dist * speed,
+            y = dy / dist * speed,
+            z = dz / dist * speed,
+          })
+
+          self:set_animation("run")
+
+          return false
+        end
+      end
     end
   end,
 

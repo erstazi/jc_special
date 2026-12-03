@@ -42,7 +42,7 @@ local ghost_spawn = {
   neighbors = {"air"},
   max_light = 4,
   interval = 60,
-  chance = 7500,
+  chance = 75,
   active_object_count = 2,
   day_toggle = false,
 }

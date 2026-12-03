@@ -1420,6 +1420,7 @@ local function show_dropbox(player, pos, animate, category)
 
   if reopening and previous_session then
     pos = previous_session.pos
+
     if category == nil then
       category = previous_session.category
     end
@@ -1431,6 +1432,7 @@ local function show_dropbox(player, pos, animate, category)
 
   if previous_session and previous_session.pos and not same_position(previous_session.pos, pos) then
     close_dropbox_session(player)
+    previous_session = nil
   end
 
   if animate ~= false then
@@ -1441,7 +1443,12 @@ local function show_dropbox(player, pos, animate, category)
   core.show_formspec(player_name, "jc_special:dropbox", dropbox_formspec(player, pos, category))
 
   if dropbox_sessions[player_name] then
-    dropbox_sessions[player_name].animate = animate ~= false
+    if reopening and previous_session then
+      -- Preserve the original animation setting when refreshing the formspec.
+      dropbox_sessions[player_name].animate = previous_session.animate
+    else
+      dropbox_sessions[player_name].animate = animate ~= false
+    end
   end
 end
 

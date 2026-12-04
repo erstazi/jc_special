@@ -40,7 +40,7 @@ local ghost_spawn = {
     "steles:desert_stone_stele",
   },
   neighbors = {"air"},
-  max_light = 4,
+  max_light = 7,
   interval = 60,
   chance = 75,
   active_object_count = 5,

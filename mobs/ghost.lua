@@ -43,7 +43,7 @@ local ghost_spawn = {
   max_light = 4,
   interval = 60,
   chance = 75,
-  active_object_count = 2,
+  active_object_count = 5,
   day_toggle = false,
 }
 
@@ -77,7 +77,7 @@ monsterDefinitions.ghost = {
   type = "monster",
   passive = false,
   attack_type = "dogfight",
-  damage = 4,
+  damage = 2,
   hp_min = 10,
   hp_max = 20,
   armor = 100,

@@ -172,6 +172,10 @@ msgstr ""
 msgid "Remove all loaded Animalia bats"
 msgstr ""
 
+#: mobs/santa.lua
+msgid "Santa Claus"
+msgstr ""
+
 #: findnode.lua
 #: misc_overrides.lua
 #: sounds.lua

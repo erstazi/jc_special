@@ -41,6 +41,7 @@ The /shutdown command has been disabled on this server.=
 Count Animalia bats=
 There are @1 Animalia bats nearby.=
 Remove all loaded Animalia bats=
+Santa Claus=
 Player not found.=
 Removed @1 Animalia bats.=
 Play a welcome sound for all connected players.=

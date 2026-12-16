@@ -41,6 +41,7 @@ The /shutdown command has been disabled on this server.=Команду /shutdown
 Count Animalia bats=Порахувати кажанів Animalia
 There are @1 Animalia bats nearby.=Поблизу є кажанів Animalia: @1.
 Remove all loaded Animalia bats=Видалити всіх завантажених кажанів Animalia
+Santa Claus=Святий Миколай
 Player not found.=Гравця не знайдено.
 Removed @1 Animalia bats.=Видалено кажанів Animalia: @1.
 Play a welcome sound for all connected players.=Відтворити звук привітання для всіх підключених гравців.

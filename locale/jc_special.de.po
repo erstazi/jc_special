@@ -173,6 +173,10 @@ msgstr "Es befinden sich @1 Animalia-Fledermäuse in der Nähe."
 msgid "Remove all loaded Animalia bats"
 msgstr "Alle geladenen Animalia-Fledermäuse entfernen"
 
+#: mobs/santa.lua
+msgid "Santa Claus"
+msgstr "Weihnachtsmann"
+
 #: findnode.lua
 #: misc_overrides.lua
 #: sounds.lua

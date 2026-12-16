@@ -1519,6 +1519,7 @@ dofile(modpath .. "/mobs/elmo.lua")
 dofile(modpath .. "/mobs/handsome_squidward.lua")
 dofile(modpath .. "/mobs/zombie.lua")
 dofile(modpath .. "/mobs/ghost.lua")
+dofile(modpath .. "/mobs/santa.lua")
 
 ----------------------------------------------------------------
 -- REGISTER ALL MONSTERS

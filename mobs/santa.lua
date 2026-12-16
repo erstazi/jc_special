@@ -5,10 +5,12 @@ local monster_sounds_storage = core.get_mod_storage()
 -- Santa Claus for JustCraft.
 -- Passive NPC; does not spawn naturally.
 
+local name_for_santa_claus = S("Santa Claus")
+
 monsterDefinitions.santa = {
   name = "jc_special:santa",
   aliases = {"santa:santa", "mobs:santa"},
-  description = S("Santa Claus"),
+  description = "Santa Claus",
 
   type = "npc",
   passive = true,
@@ -28,7 +30,7 @@ monsterDefinitions.santa = {
 
   mesh = "santa.x",
   texture = "santa.png",
-  egg_texture = "santa.png",
+  egg_texture = "santa_spawnegg.png",
   is_egg = false,
 
   makes_footstep_sound = true,
@@ -53,35 +55,86 @@ monsterDefinitions.santa = {
     sit_end = 160,
   },
 
+  patrol = {
+    enabled = true,
+    first_distance = 3,
+    stand_time = 4,
+    reached_distance = 0.9,
+    look_at_players = true,
+    detection_radius = 15,
+  },
+
   sounds = {
     hit = {
       "jc_special_santa_hurt",
     },
     hit_gain = 1.0,
   },
+  random_sounds = {
+    enabled = true,
+    sounds = {"jc_special_santa_hohoho"},
+    gain = 0.4,
+    interval_min = 10,
+    interval_max = 20,
+  },
 
-  on_spawn = function(self)
-    self.jc_santa_sound_timer = math.random(45, 90)
+  on_spawn = function(self, def)
+    self.jc_santa_home = self.object:get_pos()
+    self.jc_santa_drop_timer = math.random(30, 60)
   end,
 
-  on_step = function(self, dtime)
-    self.jc_santa_sound_timer =
-      (self.jc_santa_sound_timer or math.random(45, 90)) - dtime
+  do_custom = function(self, dtime, def)
+    local pos = self.object:get_pos()
+    local home = self.jc_santa_home
 
-    if self.jc_santa_sound_timer <= 0 then
-      Monster:play_random_sound(
-        self,
-        {"jc_special_santa_hohoho"},
-        0.8,
-        40
-      )
+    if pos and home then
+      local dx = pos.x - home.x
+      local dz = pos.z - home.z
+      local distance = math.sqrt(dx * dx + dz * dz)
 
-      self.jc_santa_sound_timer = math.random(45, 90)
+      if distance > 8 then
+        local direction = vector.direction(pos, home)
+        self.object:set_velocity({
+          x = direction.x * 2,
+          y = self.object:get_velocity().y,
+          z = direction.z * 2,
+        })
+      end
+    end
+
+    self.jc_santa_drop_timer = (self.jc_santa_drop_timer or math.random(30, 60)) - dtime
+
+    if self.jc_santa_drop_timer <= 0 then
+      local pos = self.object:get_pos()
+
+      if pos then
+        local item = math.random(1, 10) <= 8
+          and "default:coal_lump"
+          or "default:gold_ingot"
+
+        local drop_pos = {
+          x = pos.x,
+          y = pos.y - 0.5,
+          z = pos.z,
+        }
+
+        local dropped_item = core.add_item(drop_pos, item)
+
+        if dropped_item then
+          dropped_item:set_velocity({
+            x = math.random(-2, 2),
+            y = 2,
+            z = math.random(-2, 2),
+          })
+        end
+      end
+
+      self.jc_santa_drop_timer = math.random(30, 60)
     end
   end,
 
   mob_properties = {
-    walk_chance = 50,
+    walk_chance = 10,
     group_attack = false,
   },
 }

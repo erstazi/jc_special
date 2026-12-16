@@ -172,7 +172,7 @@ msgstr ""
 msgid "Remove all loaded Animalia bats"
 msgstr ""
 
-#: mobs/santa.lua
+#: mobs santa.lua
 msgid "Santa Claus"
 msgstr ""
 

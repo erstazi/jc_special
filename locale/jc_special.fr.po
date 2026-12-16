@@ -173,7 +173,7 @@ msgstr "Il y a @1 chauves-souris d'Animalia à proximité."
 msgid "Remove all loaded Animalia bats"
 msgstr "Supprimer toutes les chauves-souris d'Animalia chargées"
 
-#: mobs/santa.lua
+#: mobs santa.lua
 msgid "Santa Claus"
 msgstr "Père Noël"
 

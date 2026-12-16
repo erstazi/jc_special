@@ -173,7 +173,7 @@ msgstr "Hay @1 murciélagos de Animalia cerca."
 msgid "Remove all loaded Animalia bats"
 msgstr "Eliminar todos los murciélagos de Animalia cargados"
 
-#: mobs/santa.lua
+#: mobs santa.lua
 msgid "Santa Claus"
 msgstr "Papá Noel"
 

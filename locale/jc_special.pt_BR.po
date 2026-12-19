@@ -827,3 +827,7 @@ msgstr "O jogador @1 ganhou a chance de 1/@2!"
 #: dice.lua
 msgid "Player @1 lost the 1/@2 chance."
 msgstr "O jogador @1 perdeu a chance de 1/@2."
+
+#: craftable_lava.lua
+msgid "Hot Stone"
+msgstr "Pedra quente"

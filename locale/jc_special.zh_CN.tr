@@ -204,3 +204,4 @@ Usage: /dice [2-1000]=用法：/dice [2-1000]
 Player @1 rolled the dice, and got @2 out of @3!=玩家 @1 掷骰子，结果是 @3 中的 @2！
 Player @1 won the 1/@2 chance!=玩家 @1 赢得了 1/@2 的机会！
 Player @1 lost the 1/@2 chance.=玩家 @1 输掉了 1/@2 的机会。
+Hot Stone=热石

@@ -205,3 +205,4 @@ Usage: /dice [2-1000]=
 Player @1 rolled the dice, and got @2 out of @3!=
 Player @1 won the 1/@2 chance!=
 Player @1 lost the 1/@2 chance.=
+Hot Stone=

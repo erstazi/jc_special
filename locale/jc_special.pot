@@ -830,3 +830,7 @@ msgstr ""
 #: dice.lua
 msgid "Player @1 lost the 1/@2 chance."
 msgstr ""
+
+#: craftable_lava.lua
+msgid "Hot Stone"
+msgstr ""

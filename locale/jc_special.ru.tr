@@ -204,3 +204,4 @@ Usage: /dice [2-1000]=Использование: /dice [2-1000]
 Player @1 rolled the dice, and got @2 out of @3!=Игрок @1 бросил кубик и выбросил @2 из @3!
 Player @1 won the 1/@2 chance!=Игрок @1 выиграл с шансом 1/@2!
 Player @1 lost the 1/@2 chance.=Игрок @1 проиграл с шансом 1/@2.
+Hot Stone=Горячий камень

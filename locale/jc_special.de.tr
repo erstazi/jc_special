@@ -204,3 +204,4 @@ Usage: /dice [2-1000]=Verwendung: /dice [2-1000]
 Player @1 rolled the dice, and got @2 out of @3!=Spieler @1 hat gewürfelt und eine @2 von @3 gewürfelt!
 Player @1 won the 1/@2 chance!=Spieler @1 hat die 1/@2-Chance gewonnen!
 Player @1 lost the 1/@2 chance.=Spieler @1 hat die 1/@2-Chance verloren.
+Hot Stone=Heißer Stein

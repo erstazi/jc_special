@@ -173,9 +173,13 @@ msgstr "Il y a @1 chauves-souris d'Animalia à proximité."
 msgid "Remove all loaded Animalia bats"
 msgstr "Supprimer toutes les chauves-souris d'Animalia chargées"
 
-#: mobs santa.lua
+#: mobs/santa.lua
 msgid "Santa Claus"
 msgstr "Père Noël"
+
+#: mobs/santa.lua
+msgid "Hmm... @1 is definitely on my naughty list!"
+msgstr "Hmm... @1 est définitivement sur ma liste des vilains !"
 
 #: findnode.lua
 #: misc_overrides.lua

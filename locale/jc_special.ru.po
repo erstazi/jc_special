@@ -173,9 +173,13 @@ msgstr "Поблизости находится летучих мышей Animal
 msgid "Remove all loaded Animalia bats"
 msgstr "Удалить всех загруженных летучих мышей Animalia"
 
-#: mobs santa.lua
+#: mobs/santa.lua
 msgid "Santa Claus"
 msgstr "Дед Мороз"
+
+#: mobs/santa.lua
+msgid "Hmm... @1 is definitely on my naughty list!"
+msgstr "Хм... @1 точно в моём списке непослушных!"
 
 #: findnode.lua
 #: misc_overrides.lua

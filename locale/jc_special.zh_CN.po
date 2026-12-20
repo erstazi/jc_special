@@ -173,9 +173,13 @@ msgstr "附近有 @1 只 Animalia 蝙蝠。"
 msgid "Remove all loaded Animalia bats"
 msgstr "移除所有已加载的 Animalia 蝙蝠"
 
-#: mobs santa.lua
+#: mobs/santa.lua
 msgid "Santa Claus"
 msgstr "圣诞老人"
+
+#: mobs/santa.lua
+msgid "Hmm... @1 is definitely on my naughty list!"
+msgstr "嗯……@1 肯定在我的淘气名单上！"
 
 #: findnode.lua
 #: misc_overrides.lua

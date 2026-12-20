@@ -21,8 +21,8 @@ monsterDefinitions.santa = {
   attack_monsters = false,
   can_group_attack = false,
 
-  hp_min = 30,
-  hp_max = 30,
+  hp_min = 300,
+  hp_max = 300,
   armor = 100,
 
   visual_size = {x = 1, y = 1},
@@ -81,6 +81,18 @@ monsterDefinitions.santa = {
   on_spawn = function(self, def)
     self.jc_santa_home = self.object:get_pos()
     self.jc_santa_drop_timer = math.random(30, 60)
+    self.jc_santa_hit_players = {}
+  end,
+
+  do_punch = function(self, hitter, def)
+    if hitter and hitter:is_player() then
+      local player_name = hitter:get_player_name()
+
+      self.jc_santa_hit_players = self.jc_santa_hit_players or {}
+      self.jc_santa_hit_players[player_name] = true
+
+      core.chat_send_all("<" .. S("Santa Claus") .. ">" .. ": " .. S("Hmm... @1 is definitely on my naughty list!", player_name) )
+    end
   end,
 
   do_custom = function(self, dtime, def)
@@ -108,9 +120,27 @@ monsterDefinitions.santa = {
       local pos = self.object:get_pos()
 
       if pos then
-        local item = math.random(1, 10) <= 8
-          and "default:coal_lump"
-          or "default:gold_ingot"
+        local players = core.get_objects_inside_radius(pos, 15)
+        local eligible_player = false
+
+        for _, object in ipairs(players) do
+          if object:is_player() then
+            local player_name = object:get_player_name()
+
+            if not self.jc_santa_hit_players[player_name] then
+              eligible_player = true
+              break
+            end
+          end
+        end
+
+        local item
+
+        if eligible_player then
+          item = "default:gold_ingot"
+        else
+          item = "default:coal_lump"
+        end
 
         local drop_pos = {
           x = pos.x,
@@ -121,11 +151,7 @@ monsterDefinitions.santa = {
         local dropped_item = core.add_item(drop_pos, item)
 
         if dropped_item then
-          dropped_item:set_velocity({
-            x = math.random(-2, 2),
-            y = 2,
-            z = math.random(-2, 2),
-          })
+          dropped_item:set_velocity({x = math.random(-2, 2), y = 2, z = math.random(-2, 2), })
         end
       end
 

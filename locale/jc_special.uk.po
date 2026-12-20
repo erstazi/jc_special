@@ -173,9 +173,13 @@ msgstr "Поблизу є кажанів Animalia: @1."
 msgid "Remove all loaded Animalia bats"
 msgstr "Видалити всіх завантажених кажанів Animalia"
 
-#: mobs santa.lua
+#: mobs/santa.lua
 msgid "Santa Claus"
 msgstr "Святий Миколай"
+
+#: mobs/santa.lua
+msgid "Hmm... @1 is definitely on my naughty list!"
+msgstr "Хм... @1 точно у моєму списку неслухняних!"
 
 #: findnode.lua
 #: misc_overrides.lua

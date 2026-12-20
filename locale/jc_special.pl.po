@@ -173,9 +173,13 @@ msgstr "W pobliżu znajduje się @1 nietoperzy Animalia."
 msgid "Remove all loaded Animalia bats"
 msgstr "Usuń wszystkie załadowane nietoperze Animalia"
 
-#: mobs santa.lua
+#: mobs/santa.lua
 msgid "Santa Claus"
 msgstr "Święty Mikołaj"
+
+#: mobs/santa.lua
+msgid "Hmm... @1 is definitely on my naughty list!"
+msgstr "Hmm... @1 zdecydowanie znajduje się na mojej liście niegrzecznych!"
 
 #: findnode.lua
 #: misc_overrides.lua

@@ -173,9 +173,13 @@ msgstr "Há @1 morcegos do Animalia por perto."
 msgid "Remove all loaded Animalia bats"
 msgstr "Remover todos os morcegos do Animalia carregados"
 
-#: mobs santa.lua
+#: mobs/santa.lua
 msgid "Santa Claus"
 msgstr "Pai Natal"
+
+#: mobs/santa.lua
+msgid "Hmm... @1 is definitely on my naughty list!"
+msgstr "Hmm... @1 está definitivamente na minha lista de malcomportados!"
 
 #: findnode.lua
 #: misc_overrides.lua

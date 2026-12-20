@@ -173,9 +173,13 @@ msgstr "Er zijn @1 Animalia-vleermuizen in de buurt."
 msgid "Remove all loaded Animalia bats"
 msgstr "Alle geladen Animalia-vleermuizen verwijderen"
 
-#: mobs santa.lua
+#: mobs/santa.lua
 msgid "Santa Claus"
 msgstr "Kerstman"
+
+#: mobs/santa.lua
+msgid "Hmm... @1 is definitely on my naughty list!"
+msgstr "Hmm... @1 staat zeker op mijn lijst met stoute kinderen!"
 
 #: findnode.lua
 #: misc_overrides.lua

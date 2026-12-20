@@ -91,7 +91,7 @@ monsterDefinitions.santa = {
       self.jc_santa_hit_players = self.jc_santa_hit_players or {}
       self.jc_santa_hit_players[player_name] = true
 
-      core.chat_send_all("<" .. S("Santa Claus") .. ">" .. ": " .. S("Hmm... @1 is definitely on my naughty list!", player_name) )
+      core.chat_send_all("<" .. S("Santa Claus") .. ">" .. " " .. S("Hmm... @1 is definitely on my naughty list!", player_name) )
     end
   end,
 

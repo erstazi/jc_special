@@ -32,7 +32,7 @@ local ghost_spawn = {
   nodes = {
     "bones:bones",
     "default:mossycobble",
-    "default:stonebrick",
+    -- "default:stonebrick",
     "default:obsidian",
     "default:obsidianbrick",
     "steles:stone_stele",

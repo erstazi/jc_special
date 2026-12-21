@@ -31,7 +31,7 @@ local temp_castle_gaurd_name_for_translation = S("Castle Guard")
 -- SHARED SETTINGS
 ----------------------------------------------------------------
 
-PLAYER_NAME_COLOR = "#FFFF00"
+PLAYER_NAME_COLOR = "#00FF00"
 
 ----------------------------------------------------------------
 -- RAINBOW ARMOR

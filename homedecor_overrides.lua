@@ -16,6 +16,28 @@ local function update_clock(pos)
   )
 end
 
+core.register_on_mods_loaded(function()
+  if core.registered_items["fake_fire:chimney_top_stone"] then
+    core.clear_craft({output = "fake_fire:chimney_top_stone"})
+
+    core.register_craft({
+      type = "shapeless",
+      output = "fake_fire:chimney_top_stone",
+      recipe = {"default:torch", "moreblocks:slab_stone"}
+    })
+  end
+
+  if core.registered_items["fake_fire:chimney_top_sandstone"] then
+    core.clear_craft({output = "fake_fire:chimney_top_sandstone"})
+
+    core.register_craft({
+      type = "shapeless",
+      output = "fake_fire:chimney_top_sandstone",
+      recipe = {"default:torch", "moreblocks:slab_sandstone"}
+    })
+  end
+end)
+
 
 -- local def = core.registered_nodes["homedecor:grandfather_clock"]
 

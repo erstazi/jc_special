@@ -82,11 +82,7 @@ core.register_on_joinplayer(function(player)
 
     for afk_name, message in pairs(afk_players) do
       if afk_name ~= joining_name then
-        local greeting = S(
-          "Hello, @1! @2 is away from the keyboard right now. This is an automated message.",
-          joining_name,
-          afk_name
-        )
+        local greeting = S("Hello, @1! @2 is away from the keyboard right now. This is an automated message.", joining_name, afk_name )
 
         if message ~= "" then
           greeting = greeting .. " " .. message
@@ -100,26 +96,25 @@ end)
 
 -- Automatically reply when someone mentions an AFK player.
 core.register_on_chat_message(function(name, message)
+  core.log("action", "[AFK DEBUG] Chat callback reached: " .. name .. " | " .. message)
   local now = core.get_gametime()
 
   for afk_name, afk_message in pairs(afk_players) do
+    core.log("action", "[AFK DEBUG] Checking player: " .. afk_name .. " | Message: " .. tostring(afk_message))
     if afk_name ~= name and contains_player_name(message, afk_name) then
+      core.log("action", "[AFK DEBUG] Username mention detected: " .. afk_name)
       local last_reply = mention_cooldowns[afk_name]
 
       if last_reply == nil or now - last_reply >= COOLDOWN then
         mention_cooldowns[afk_name] = now
 
-        local reply = S(
-          "I am away from the keyboard right now. This is an automated message."
-        )
+        local reply = S("I am away from the keyboard right now. This is an automated message.")
 
         if afk_message ~= "" then
           reply = reply .. " " .. afk_message
         end
 
-        core.chat_send_all(
-          core.colorize("#FFFF00", afk_name .. ": ") .. reply
-        )
+        core.chat_send_all(core.colorize("#FFFF00", afk_name .. ": ") .. reply)
       end
     end
   end

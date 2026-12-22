@@ -8,9 +8,9 @@ local monster_sounds_storage = core.get_mod_storage()
 
 monsterDefinitions.rhino = {
   name = "mobs_monster:rhino",
+  aliases = {"mobs:rhino"},
   type = "monster",
   description = "Rhino",
-  alias = "mobs:rhino",
   nametag = false,
   nametag_color = "#808080",
 

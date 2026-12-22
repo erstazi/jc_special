@@ -8,9 +8,9 @@ local monster_sounds_storage = core.get_mod_storage()
 
 monsterDefinitions.elmo = {
   name = "mobs_monster:elmo",
+  aliases = {"mobs:elmo"},
   type = "npc",
   description = "Elmo",
-  alias = "mobs:elmo",
   nametag = true,
   nametag_color = "#FF0000",
 

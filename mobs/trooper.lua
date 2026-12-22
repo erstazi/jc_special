@@ -8,9 +8,9 @@ local monster_sounds_storage = core.get_mod_storage()
 
 monsterDefinitions.trooper = {
   name = "mobs_monster:trooper",
+  aliases = {"mobs:trooper"},
   type = "npc",
   description = "Trooper",
-  alias = "mobs:trooper",
   nametag = true,
   nametag_color = "#FFFF00",
   damage = 10,

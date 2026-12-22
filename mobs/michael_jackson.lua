@@ -8,9 +8,9 @@ local monster_sounds_storage = core.get_mod_storage()
 
 monsterDefinitions.michael_jackson = {
   name = "mobs_monster:michael_jackson",
+  aliases = {"mobs:michael_jackson"},
   type = "npc",
   description = "Michael Jackson",
-  alias = "mobs:michael_jackson",
   nametag = true,
   nametag_color = "#FFFFFF",
 

@@ -8,9 +8,9 @@ local monster_sounds_storage = core.get_mod_storage()
 
 monsterDefinitions.unggoy_large = {
   name = "mobs_monster:unggoy_large",
+  aliases = {"mobs:unggoy_large"},
   type = "monster",
   description = "Dakong Unggoy",
-  alias = "mobs:unggoy_large",
   nametag = true,
   nametag_color = "#FFFFFF",
   passive = false,

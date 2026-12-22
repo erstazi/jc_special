@@ -8,9 +8,9 @@ local monster_sounds_storage = core.get_mod_storage()
 
 monsterDefinitions.unggoy = {
   name = "mobs_monster:unggoy",
+  aliases = {"mobs:unggoy"},
   type = "monster",
   description = "Unggoy",
-  alias = "mobs:unggoy",
   nametag = true,
   nametag_color = "#FFFFFF",
   passive = false,

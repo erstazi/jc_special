@@ -8,9 +8,9 @@ local monster_sounds_storage = core.get_mod_storage()
 
 monsterDefinitions.handsome_squidward = {
   name = "mobs_monster:handsome_squidward",
+  aliases = {"mobs:handsome_squidward"},
   type = "npc",
   description = "Handsome Squidward",
-  alias = "mobs:handsome_squidward",
   nametag = true,
   nametag_color = "#87CEEB",
 

@@ -69,7 +69,7 @@ local zombie_random_sounds = {
 ----------------------------------------------------------------
 monsterDefinitions.zombie_1arm = {
   name = "jc_special:zombie_1arm",
-  aliases = {"zombies:1arm"},
+  aliases = {"zombies:1arm", "mobs:zombie_1arm"},
   description = "One-Armed Zombie",
 
   type = "monster",
@@ -133,7 +133,7 @@ monsterDefinitions.zombie_1arm = {
 ----------------------------------------------------------------
 monsterDefinitions.zombie_crawler = {
   name = "jc_special:zombie_crawler",
-  aliases = {"zombies:crawler"},
+  aliases = {"zombies:crawler", "mobs:zombie_crawler"},
   description = "Crawler Zombie",
 
   type = "monster",
@@ -197,7 +197,7 @@ monsterDefinitions.zombie_crawler = {
 ----------------------------------------------------------------
 monsterDefinitions.zombie_normal = {
   name = "jc_special:zombie_normal",
-  aliases = {"zombies:normal"},
+  aliases = {"zombies:normal", "mobs:zombie_normal"},
   description = "Normal Zombie",
 
   type = "monster",

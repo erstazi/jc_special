@@ -1397,15 +1397,21 @@ end
 -- REGISTER ALIAS
 ----------------------------------------------------------------
 function Monster:register_alias(def)
-  local aliases = def.aliases or {def.alias}
+  local aliases = def.aliases or {}
 
-  if not def.aliases and not def.alias then
-    aliases = {"mobs:" .. def.name:match("^[^:]+:(.+)$")}
+  if def.alias then
+    table.insert(aliases, def.alias)
   end
 
+  local mob_alias = "mobs:" .. def.name:match("^[^:]+:(.+)$")
+  table.insert(aliases, mob_alias)
+
+  local registered = {}
+
   for _, alias in ipairs(aliases) do
-    if alias and alias ~= "" then
+    if alias and alias ~= "" and not registered[alias] then
       mobs:alias_mob(alias, def.name)
+      registered[alias] = true
     end
   end
 end

@@ -8,9 +8,9 @@ local monster_sounds_storage = core.get_mod_storage()
 
 monsterDefinitions.castle_guard = {
   name = "mobs_monster:castle_guard",
+  aliases = {"mobs:castle_guard"},
   type = "npc",
   description = "Castle Guard",
-  alias = "mobs:castle_guard",
   nametag = true,
   nametag_color = "#ACF5A7",
   damage = 15,

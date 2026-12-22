@@ -8,9 +8,9 @@ local monster_sounds_storage = core.get_mod_storage()
 
 monsterDefinitions.priest = {
   name = "mobs_monster:priest",
+  aliases = {"mobs:priest"},
   type = "npc",
   description = "Padre",
-  alias = "mobs:priest",
   nametag = true,
   nametag_color = "#76D7F3",
 

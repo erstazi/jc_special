@@ -104,9 +104,9 @@ core.register_on_chat_message(function(name, message)
 
   for afk_name, afk_message in pairs(afk_players) do
     if afk_name ~= name and contains_player_name(message, afk_name) then
-      local last_reply = mention_cooldowns[afk_name] or 0
+      local last_reply = mention_cooldowns[afk_name]
 
-      if last_reply == 0 or now - last_reply >= COOLDOWN then
+      if last_reply == nil or now - last_reply >= COOLDOWN then
         mention_cooldowns[afk_name] = now
 
         local reply = S(

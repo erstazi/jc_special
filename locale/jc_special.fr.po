@@ -835,3 +835,28 @@ msgstr "Le joueur @1 a perdu avec une chance de 1/@2."
 #: craftable_lava.lua
 msgid "Hot Stone"
 msgstr "Pierre brûlante"
+
+#: afk.lua
+msgid "Enable or disable AFK status."
+msgstr "Activer ou désactiver le statut AFK."
+
+#: afk.lua
+msgid "Your AFK status is now enabled."
+msgstr "Votre statut AFK est maintenant activé."
+
+#: afk.lua
+msgid "Your AFK status is now disabled."
+msgstr "Votre statut AFK est maintenant désactivé."
+
+#: afk.lua
+msgid "Usage: /afk on [message] | /afk off"
+msgstr "Utilisation : /afk on [message] | /afk off"
+
+#: afk.lua
+msgid "Hello, @1! @2 is away from the keyboard right now. This is an automated message."
+msgstr "Bonjour, @1 ! @2 est actuellement absent du clavier. Ceci est un message automatique."
+
+#: afk.lua
+msgid "I am away from the keyboard right now. This is an automated message."
+msgstr "Je suis actuellement absent du clavier. Ceci est un message automatique."
+

@@ -275,7 +275,8 @@ local function apartment_mailbox_formspec(pos, category, descr)
     "label[0.4,2.1;" .. S("Mailbox Contents") .. "]" ..
     "listcolors[#80808080;#c0c0c0;#000000;#686868;#ffffff]" ..
     "list[" .. inventory_location .. ";main;0.4,3.4;8,4;]" ..
-    "button[3,8.3;4,0.8;getitems;" .. ESC(S("Get Mailbox Items")) .. "]" ..
+    -- "button[3,8.3;4,0.8;getitems;" .. ESC(S("Get Mailbox Items")) .. "]" ..
+    "button[3,8.3;4.3,0.8;getitems;" .. ESC(S("Get Mailbox Items")) .. "]" ..
     "label[0.4,9.5;" .. S("Your Inventory") .. "]" ..
     "list[current_player;main;0.4,9.9;8,1;]" ..
     "list[current_player;main;0.4,11.1;8,3;8]" ..
@@ -431,26 +432,26 @@ local function mailbox_formspec(pos)
 
   return
     "formspec_version[4]" ..
-    "size[10.5,15.0]" ..
+    "size[12.5,15.0]" ..
 
     "label[0.4,0.25;" .. S("Coordinates: @1", display_coords) .. "]" ..
 
-    "field[0.4,1.0;7.0,0.8;mailbox_name;" .. S("Mailbox Name") .. ";" .. name .. "]" ..
-    "button[7.6,1.0;2.2,0.8;save;" .. S("Save Settings") .. "]" ..
+    "field[0.4,1.0;8.2,0.8;mailbox_name;" .. S("Mailbox Name") .. ";" .. name .. "]" ..
+    "button[8.8,1.0;3.5,0.8;save;" .. S("Save Settings") .. "]" ..
 
     "checkbox[0.4,2.1;allow_starter_items;" .. S("Allow Starter Items") .. ";" .. tostring(settings.allow_starter_items) .. "]" ..
-    "checkbox[3.8,2.1;public;" .. S("Public?") .. ";" .. tostring(settings.public) .. "]" ..
-    "checkbox[6.4,2.1;notifications;" .. S("Enable Notifications") .. ";" .. tostring(settings.notifications) .. "]" ..
+    "checkbox[4.8,2.1;public;" .. S("Public?") .. ";" .. tostring(settings.public) .. "]" ..
+    "checkbox[7.4,2.1;notifications;" .. S("Enable Notifications") .. ";" .. tostring(settings.notifications) .. "]" ..
 
-    "label[0.4,3.0;" .. S("Mailbox Contents") .. "]" ..
+    "label[1.4,3.0;" .. S("Mailbox Contents") .. "]" ..
     "listcolors[#80808080;#c0c0c0;#000000;#686868;#ffffff]" ..
-    "list[nodemeta:" .. spos .. ";main;0.4,3.4;8,4;]" ..
+    "list[nodemeta:" .. spos .. ";main;1.4,3.4;8,4;]" ..
 
-    "button[3,8.3;4,0.8;getitems;" .. ESC(S("Get Mailbox Items")) .. "]" ..
+    "button[4,8.3;4.5,0.8;getitems;" .. ESC(S("Get Mailbox Items")) .. "]" ..
 
-    "label[0.4,9.5;" .. S("Your Inventory") .. "]" ..
-    "list[current_player;main;0.4,9.9;8,1;]" ..
-    "list[current_player;main;0.4,11.1;8,3;8]" ..
+    "label[1.4,9.5;" .. S("Your Inventory") .. "]" ..
+    "list[current_player;main;1.4,9.9;8,1;]" ..
+    "list[current_player;main;1.4,11.1;8,3;8]" ..
 
     "listring[nodemeta:" .. spos .. ";main]" ..
     "listring[current_player;main]"
@@ -1398,7 +1399,7 @@ local function dropbox_formspec(player, pos, category)
   formspec = formspec ..
     "label[" .. x_for_lists .. ",1.8;" .. S("Items to send") .. "]" ..
     "list[detached:" .. inv_name .. ";send;" .. x_for_lists .. ",2.2;8,1;]" ..
-    "button[5.0,3.4;3,0.8;send;" .. S("Send Items") .. "]" ..
+    "button[4.9,3.4;4.1,0.8;send;" .. S("Send Items") .. "]" ..
     "label[" .. x_for_lists .. ",4.7;" .. S("Your Inventory") .. "]" ..
     "list[current_player;main;" .. x_for_lists .. ",5.2;8,4;]" ..
     "listring[detached:" .. inv_name .. ";send]" ..
